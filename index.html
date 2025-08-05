@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vis Network Example</title>
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <style>#network { width: 800px; height: 600px; border: 1px solid #ccc; }</style>
+</head>
+<body>
+  <div id="network"></div>
+
+  <script>
+    // Данные: узлы и рёбра
+    const nodes = new vis.DataSet([
+      { id: 1, label: "Подчиненный узел", color: "#e04141" },
+      { id: 2, label: "Главный узел", color: "#e09c41" },
+      { id: 3, label: "Атрибут", color: "#e0df41" },
+      { id: 4, label: "Сущность 1", color: "#7be041" },
+      { id: 5, label: "Сущность 2", color: "#41e0c9" }
+    ]);
+
+    const edges = new vis.DataSet([
+      { from: 1, to: 3, arrows: "to" },
+      { from: 1, to: 2, dashes: true },
+      { from: 2, to: 4, label: "Связь" },
+      { from: 2, to: 5 }
+    ]);
+
+    // Создание сети
+    const container = document.getElementById("network");
+    const data = { nodes, edges };
+    const options = {
+      physics: { // Физическое моделирование
+        stabilization: true,
+        barnesHut: { gravitationalConstant: -8000 }
+      }
+    };
+    
+    new vis.Network(container, data, options);
+  </script>
+</body>
+</html>
